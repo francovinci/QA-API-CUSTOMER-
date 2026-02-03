@@ -1,0 +1,8 @@
+cust_id,productId,Rating,product,product_type
+25,101,4.5,Remera,Uppers
+30,102,3.0,Pantalon,Lowers
+45,103,5.0,Campera,Outerwear25,101,,Remera,Uppers
+70,120,,Remera,Uppers
+70,120,,Remera,Uppers
+180,19,5.0,Campera,Uppers
+180,19,5.0,Campera,Uppers

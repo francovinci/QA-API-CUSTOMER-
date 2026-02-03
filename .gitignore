@@ -1,0 +1,10 @@
+# Python
+__pycache__/
+*.pyc
+
+# Newman (Reportes locales)
+newman/
+
+# Entorno virtual
+venv/
+.env

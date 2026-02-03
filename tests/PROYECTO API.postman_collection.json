@@ -1,0 +1,242 @@
+{
+  "info": {
+    "_postman_id": "00a6c44e-32e2-4ae1-9926-64853112ac9f",
+    "name": "PROYECTO API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "38469365"
+  },
+  "item": [
+    {
+      "name": "TEST NEGATIVOS",
+      "item": [
+        {
+          "name": "POST- TEST NEGATIVO FALTAN DATOS",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "urlencoded",
+              "urlencoded": [
+                {
+                  "key": "cust_id",
+                  "value": "70",
+                  "type": "text",
+                  "uuid": "2848181f-6837-43e3-a54b-76c2977f540a"
+                },
+                {
+                  "key": "productId",
+                  "value": "120",
+                  "type": "text",
+                  "uuid": "37d6ad39-0081-4f2c-9eea-b81e72c258f1"
+                },
+                {
+                  "key": "Rating ",
+                  "value": "5.5",
+                  "type": "text",
+                  "uuid": "fe7ce2f0-60b6-46d8-bd50-5ffeefc7b114"
+                },
+                {
+                  "key": "product",
+                  "value": "Remera",
+                  "type": "text",
+                  "uuid": "7be24c91-6e7e-4092-80c3-5acd4ea5efd2"
+                },
+                {
+                  "key": "product_type",
+                  "value": "Uppers",
+                  "type": "text",
+                  "uuid": "9afb4a1c-853c-4127-bbfc-37b7d984f5aa"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://127.0.0.1:5000/review/add",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "5000",
+              "path": [
+                "review",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET- TEST NEGATIVO FALTA UN PARAMETRO",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/review/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "review",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "cust_id",
+                  "value": "123",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "TEST POSITIVOS",
+      "item": [
+        {
+          "name": "GET- TEST POSITIVO, CLIENTE EXISTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Validar el código de estado\r",
+                  "pm.test(\"Status code es el esperado\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "// Validar formato JSON\r",
+                  "pm.test(\"La respuesta es un JSON válido\", function () {\r",
+                  "    pm.response.to.be.withBody;\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "// Validar contenido específico\r",
+                  "pm.test(\"El mensaje tiene el formato correcto\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.have.any.keys('message', 'status', 'exists');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:5000/review/add?cust_id=70",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "review",
+                "add"
+              ],
+              "query": [
+                {
+                  "key": "cust_id",
+                  "value": "70"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST- TEST POSITIVO CREAR CLIENTE",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Validar el código de estado\r",
+                  "pm.test(\"Status code es el esperado\", function () {\r",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);\r",
+                  "});\r",
+                  "\r",
+                  "// Validar formato JSON\r",
+                  "pm.test(\"La respuesta es un JSON válido\", function () {\r",
+                  "    pm.response.to.be.withBody;\r",
+                  "    pm.response.to.be.json;\r",
+                  "});\r",
+                  "\r",
+                  "// Validar contenido específico\r",
+                  "pm.test(\"El mensaje tiene el formato correcto\", function () {\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    pm.expect(jsonData).to.have.any.keys('message', 'status', 'exists');\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "cust_id",
+                  "value": "180",
+                  "type": "text",
+                  "uuid": "9d421e96-2ebe-4e69-b95f-fec9d579772d"
+                },
+                {
+                  "key": "productId",
+                  "value": "19",
+                  "type": "text",
+                  "uuid": "64a98efb-0add-489d-9288-3e37cf398cb3"
+                },
+                {
+                  "key": "Rating",
+                  "value": "5.0",
+                  "type": "text",
+                  "uuid": "750f4846-c0eb-4e37-b98e-c3a1262cee37"
+                },
+                {
+                  "key": "product",
+                  "value": "Campera",
+                  "type": "text",
+                  "uuid": "29fa4dd1-f7f5-40a7-9bac-9b1db6555b38"
+                },
+                {
+                  "key": "product_type",
+                  "value": "Uppers",
+                  "type": "text",
+                  "uuid": "3d8ceaf4-3822-4e26-83b0-ca84c55302f4"
+                }
+              ]
+            },
+            "url": {
+              "raw": "http://localhost:5000/review/add",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "5000",
+              "path": [
+                "review",
+                "add"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
